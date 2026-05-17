@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PAPAREFZ.PAY • Roam Crazy Store • Kerajaan Nusantara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Gaya Umum - Gabungan */
+        body {
+            font-family: 'Cinzel', 'Segoe UI', serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 10%, #1a0f0a 0%, #0a0505 50%, #1a0a05 100%);
+            position: relative;
+            overflow-x: hidden;
+            padding: 1.5rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,215,0,0.08) 2px, transparent 2px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .golden-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.15), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== TAB NAVIGASI ===== */
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: linear-gradient(135deg, rgba(30,15,20,0.8), rgba(15,5,10,0.9));
+            border: 2px solid rgba(212,175,55,0.5);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #d4af37;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(8px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #1a0a05;
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212,175,55,0.5);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: #d4af37;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CARD KERAJAAN (PAYMENT STYLE) ===== */
+        .royal-card {
+            background: linear-gradient(145deg, rgba(30, 15, 20, 0.75), rgba(15, 5, 10, 0.85));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(212, 175, 55, 0.3), 0 0 30px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .royal-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #d4af37, #8b6914, #d4af37);
+            border-radius: 50px;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .royal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .royal-header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #F9E281, #D4AF37, #AA7700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(212,175,55,0.5);
+            letter-spacing: 2px;
+        }
+
+        .crown-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(139,105,20,0.3));
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: #d4af37;
+            border: 1px solid rgba(212,175,55,0.6);
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .btn-royal {
+            background: linear-gradient(135deg, #d4af37, #b8860b, #8b6914);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #1a0a05;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Cinzel', serif;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .btn-royal:active {
+            transform: scale(0.97);
+        }
+
+        .qris-img {
+            width: 210px;
+            height: 210px;
+            object-fit: contain;
+            border-radius: 40px;
+        }
+
+        .qris-crown-border {
+            background: linear-gradient(135deg, #d4af37, #8b6914);
+            padding: 3px;
+            border-radius: 55px;
+            display: inline-block;
+        }
+
+        .qris-frame-royal {
+            background: linear-gradient(145deg, #fff8e7, #f5e6c8);
+            border-radius: 52px;
+            padding: 14px;
+        }
+
+        .dana-royal-hidden {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 80px;
+            padding: 18px 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px dashed #d4af37;
+            transition: 0.2s;
+        }
+
+        .dana-placeholder-royal {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #d4af37;
+        }
+
+        .dana-reveal-royal {
+            font-size: 1.4rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: #F9E281;
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn-copy-royal {
+            background: #8b6914;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 50px;
+            color: #fff0cc;
+            font-weight: bold;
+            margin-top: 14px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+        }
+
+        .chat-royal {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 60px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+            border: 0.5px solid #d4af37;
+        }
+
+        .btn-chat-royal {
+            background: #25D366;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .notif-royal {
+            background: linear-gradient(145deg, rgba(30, 15, 20, 0.95), rgba(15, 5, 10, 0.95));
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 22px;
+            text-align: center;
+            border: 2px solid #d4af37;
+            margin-top: 16px;
+        }
+
+        /* ===== RULES STYLE (WARNA MERAH) ===== */
+        .rules-container {
+            background: rgba(10, 10, 20, 0.95);
+            border-radius: 30px;
+            border: 2px solid #ff4444;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .rules-header {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid gold;
+        }
+
+        .rules-header h1 {
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #660000;
+            color: white;
+        }
+
+        .warning-banner {
+            background: black;
+            color: #ff4444;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 50px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; background: black; }
+            50% { opacity: 0.7; background: #330000; }
+            100% { opacity: 1; background: black; }
+        }
+
+        .rules-content {
+            padding: 25px;
+            color: #eee;
+        }
+
+        .section {
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff4444;
+        }
+
+        .section h2 {
+            color: #ff6666;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ff4444;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .rule-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rule-list li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .rule-list li:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+
+        .code-block {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #0f0;
+            margin: 10px 0;
+            border: 1px solid #ff4444;
+        }
+
+        .highlight {
+            color: #ff8888;
+            font-weight: bold;
+        }
+
+        .important {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid red;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .character-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .character-badge {
+            background: #ff4444;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .pet-badge {
+            background: #44aaff;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .footer {
+            background: #0a0a0a;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #777;
+            border-top: 1px solid #ff4444;
+        }
+
+        /* Umum */
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 15px; }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .tab-btn { padding: 8px 18px; font-size: 0.8rem; }
+            .section { padding: 12px; }
+            .rule-list li { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="golden-light"></div>
+
+<div class="container">
+    <!-- TAB NAVIGASI -->
+    <div class="tab-nav">
+        <button class="tab-btn active" data-tab="payment">💳 PAYMENT KERAJAAN</button>
+        <button class="tab-btn" data-tab="rules">📜 RULES ROOM CRAZY</button>
+    </div>
+
+    <!-- TAB 1: PAYMENT -->
+    <div id="payment" class="tab-content active">
+        <div class="royal-header">
+            <h1>⚜️ PAPAREFZ.PAY ⚜️</h1>
+            <div class="crown-badge">👑 KERAJAAN NUSANTARA 👑</div>
+        </div>
+
+        <!-- QRIS CARD -->
+        <div class="royal-card">
+            <div class="text-center" style="font-weight: 600; margin-bottom: 12px; color: #d4af37;">📜 SCAN QRIS DANA 📜</div>
+            <div class="text-center">
+                <div class="qris-crown-border" style="display: inline-block;">
+                    <div class="qris-frame-royal">
+                        <img src="refz123.jpg" alt="QRIS" class="qris-img" id="qrisImage" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%231a0a05%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23d4af37%22 font-size=%2220%22%3EQRIS%3C/text%3E%3C/svg%3E'">
+                    </div>
+                </div>
+                <button class="btn-royal" id="downloadBtn">⬇️ UNDUH QRIS KERAJAAN ⬇️</button>
+            </div>
+        </div>
+
+        <!-- DANA TERSEMBUNYI -->
+        <div class="royal-card">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <span>👑</span> <span style="font-weight: 700; color: #d4af37;">DANA KERAJAAN</span>
+            </div>
+            <div class="dana-royal-hidden" id="danaHiddenBox">
+                <div class="dana-placeholder-royal" id="danaPlaceholder">
+                    🔒 KETUK UNTUK LIHAT NOMOR DANA 🔒
+                </div>
+                <div id="danaRevealArea" class="hidden">
+                    <div class="dana-reveal-royal" id="nomorDana">0859 5484 1916</div>
+                    <button class="btn-copy-royal" id="copyDanaBtn">📋 SALIN NOMOR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAT ADMIN -->
+        <div class="royal-card">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                <span>💬</span> <span style="font-weight: 700; color: #d4af37;">ADMIN REFZ</span>
+            </div>
+            <div class="chat-royal">
+                <span>📞 Butuh bantuan? Chat Abdi Kerajaan</span>
+                <button class="btn-chat-royal" id="chatAdminBtn">
+                    💬 CHAT SEKARANG
+                </button>
+            </div>
+        </div>
+
+        <div id="alertArea"></div>
+    </div>
+
+    <!-- TAB 2: RULES ROOM CRAZY STORE -->
+    <div id="rules" class="tab-content">
+        <div class="rules-container">
+            <div class="rules-header">
+                <h1>🔥 ROAM CRAZY STORE 🔥</h1>
+                <div class="warning-banner">
+                    ‼️ BUDAYAKAN BACA ‼️<br>
+                    00 jika akun level 25 ke bawah
+                </div>
+            </div>
+
+            <div class="rules-content">
+                <div class="section">
+                    <h2>📌 OPEN ROOM MASING-MASING</h2>
+                    <p style="margin-bottom: 10px;">📁 <strong>ROAM CRAZY STORE</strong> | 🎖️ <strong>CEES ELITE (DIS)</strong></p>
+                    <div class="important">⚠️ (NGGK SS 00) ‼️</div>
+                </div>
+
+                <div class="section">
+                    <h2>📜 RULES NEW MEMBUAT RUM</h2>
+                    <div class="code-block">💯 ALL NO REFF</div>
+                    <ul class="rule-list">
+                        <li>🔫 HEADSHOT <span class="highlight">OF</span></li>
+                        <li>🚪 PENALTY KELUAR P <span class="highlight">*OFF</span></li>
+                        <li>🗺️ ZONA LOOT TIER <span class="highlight">ON/OFF (BOLEH)</span></li>
+                        <li>👕 PAKAIAN MUSUH <span class="highlight">OF</span></li>
+                        <li>❌ DAMAGE SAAT JATUH <span class="highlight">*ON</span></li>
+                        <li>❌ AMMO TERBATAS <span class="highlight">OFF</span></li>
+                        <li>❌ AIR DROP <span class="highlight">*OF</span></li>
+                        <li>❌ LOADOUT <span class="highlight">OF</span></li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>🔄 RULESS UPDATE</h2>
+                    <ul class="rule-list">
+                        <li>🏃 TIPE ROAM: <strong>REGULER</strong></li>
+                        <li>🌤️ MAP WEATHER: <strong>SIANG</strong></li>
+                        <li>💣 BATAS THROWABLE: <strong>TIDAK</strong></li>
+                        <li>📦 SUPPLY GADGET: <strong>TIDAK</strong></li>
+                        <li>🔥 FRIENDLY FIRE: <strong>TIDAK</strong></li>
+                    </ul>
+                    <div class="important" style="margin-top: 15px;">⚠️ KALAU MASIH SALAH DALAM PEMBUATAN ROOM, JELAS ANDA TOLOL [DIS] ‼️</div>
+                </div>
+
+                <div class="section">
+                    <h2>⏰ BATAS DIS</h2>
+                    <p>BATAS DIS DI 10 MENIT SETELAH OPR [SELAGI LAWAN RESPON GK DIS]</p>
+                    <p>➡️ Sampai 10 menit GK masuk, toleran/tambahan 5 menit jadi 15 menit</p>
+                    <p>➡️ GK masuk juga = <strong class="highlight">SUNG DIS</strong></p>
+                </div>
+
+                <div class="section">
+                    <h2>💰 WIN & PAYMENT</h2>
+                    <div class="important">⚠️ WIN LANGSUNG SEND NOPE DI GB SEBUT DANA/GOPAY<br>YG SEND DI CPM NGGK BAKAL DI TF (NGGK USAH SPAM KLAU NGGK MAU MAKIN LAMA TF NYA)<br>TAG ADMIN 1X, TAG 2X CUT 500P ‼️</div>
+                    <div class="important" style="background: rgba(255,0,0,0.4);">⚠️ KETAHUAN NIPU 7-0? HANGUS (RESIKO TANGGUNG SENDIRI)</div>
+                </div>
+
+                <div class="section">
+                    <h2>🎭 KARAKTER YANG BOLEH DI PAKAI</h2>
+                    <div class="character-list">
+                        <span class="character-badge">ALOK</span>
+                        <span class="character-badge">HAYATO</span>
+                        <span class="character-badge">CAROLINE</span>
+                        <span class="character-badge">KELLY</span>
+                    </div>
+                    <p><strong>NOTE:</strong> Skill aktif WAJIB ALOK. Gapunya ALOK? GA USAH PAKE SKIL AKTIF</p>
+                    <p><strong>NOTE:</strong> JIKA KARAKTER SALAH DAN BELUM DEMAGE, RM NGGK USAH DRAMA</p>
+                </div>
+
+                <div class="section">
+                    <h2>🐾 PET BOLEH YANG GA KEPAKE DI CS</h2>
+                    <p>CONTOH :</p>
+                    <div><span class="pet-badge">SHIBA</span> <span class="pet-badge">PANTHER</span> <span class="pet-badge">ROBO</span> <span class="pet-badge">KITY</span></div>
+                </div>
+
+                <div class="section">
+                    <h2>🔒 RULES HTTPS</h2>
+                    <p>ALL SKIN SG ✅</p>
+                </div>
+
+                <div class="section">
+                    <h2>⚠️ DETAIL LARANGAN & KETENTUAN</h2>
+                    <ul class="rule-list">
+                        <li>⛔ BATAS RM 2×</li>
+                        <li>⛔ NO SC REGE CITT, MAGIC BULLET</li>
+                        <li>⛔ HS 6X REC FULL MERAH DIS</li>
+                        <li>⛔ NO USP (KALO DAMAGE DISS) KECUALI AFK</li>
+                        <li>✅ END ANIMASI AMAN</li>
+                        <li>⛔ NO TINJU (KENOK NGGK PAPA)</li>
+                        <li>⛔ NO PET (PANTHER, FALCO, KITTY BOLEH)</li>
+                        <li>⛔ NO LOADOUT</li>
+                        <li>⛔ NO SEPATU LOCAT + TERBANG</li>
+                        <li>⛔ NO CHAR CEWE</li>
+                        <li>⛔ NO BUNDLE BALAP, BENCONG</li>
+                        <li>⛔ NO GLOOWAL MINI</li>
+                        <li>⛔ NO BAWAH KOLONG CT</li>
+                        <li>⛔ NO ATAP/LANTAI 2 (Kecuali tempat tengah mill, kontainer, naik ban boleh asal ga ke atap/lt2)</li>
+                        <li>📌 RULES OFF JIKA WIN LT2/ATAP</li>
+                        <li>📌 TANGGA BOLEH ASAL NGGK NYAMPE L2</li>
+                        <li>⛔ 00 NGGK BOLEH BUY GLOOWAL, APALAGI MAKE</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>🗺️ ZONA RULES</h2>
+                    <ul class="rule-list"><li>11/22 = GA BOLEH ZONA ❌</li><li>33/44 = BOLEH ZONA ✅</li></ul>
+                </div>
+
+                <div class="section">
+                    <h2>⚠️ MASALAH KEPENTAL</h2>
+                    <p>RM ASAL BELUM DMAGE, NGGK USAH DRAMA ‼️</p>
+                    <p>LANGGAR DISS NO DRAMA</p>
+                </div>
+
+                <div class="section">
+                    <h2>📢 NOTE PENTING</h2>
+                    <div class="important">JIKA ADA YANG MELANGGAR ATURAN SEGERA SS RECORD/REPLAY YANG JELAS!!<br>GADA BUKTI HOAXX!!<br>KELEBIHAN NI REF HANGUS</div>
+                </div>
+
+                <div class="section" style="border-left-color: gold;">
+                    <h2>➕ TAMBAHAN RULES (DI BAWAH SENDIRI)</h2>
+                    <ul class="rule-list">
+                        <li>📌 DILARANG BERCANDA BERAT SELAMA ROOM BERLANGSUNG</li>
+                        <li>📌 HORMATI SESAMA PEMAIN, TOXIC BERLEBIH = DISKUALIFIKASI</li>
+                        <li>📌 JIKA TERJADI KENDALA JARINGAN, SEGERA KONFIRMASI KE ADMIN</li>
+                        <li>📌 KEPUTUSIAN ADMIN MUTLAK DAN TIDAK DAPAT DIGANGGU GUGAT</li>
+                        <li>📌 WAJIB ON CAM (JIKA DIMINTA) UNTUK VERIFIKASI</li>
+                        <li>📌 DILARANG MENGGUNAKAN APLIKASI PIHAK KETIGA/MACRO</li>
+                        <li>📌 DILARANG MENGGUNAKAN AIMBOT, WALLHACK, ATAU CHEAT APAPUN</li>
+                        <li>📌 SISA ATURAN MENYESUAIKAN KESEPAKATAN BERSAMA DI GROUP</li>
+                        <li>📌 PEMAIN YANG MELANGGAR RULES AKAN LANGSUNG DIDISKUALIFIKASI TANPA PEMAAF</li>
+                    </ul>
+                    <div class="code-block" style="margin-top: 15px; text-align: center;">⚡ RULES BISA BERUBAH SEWAKTU-WAKTU TANPA PEMBERTAHUAN ⚡</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2025 - CRAZY STORE ELITE | PAPAREFZ.PAY | ROAM RULES OFFICIAL</p>
+                <p style="font-size: 0.7rem;">‼️ BUDAYAKAN BACA SEBELUM ROOM ‼️</p>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; font-size: 0.6rem; opacity: 0.5; margin-top: 30px; color: #d4af37;">
+        © 2025 PAPAREFZ.PAY • Refawayuda • Kerajaan Nusantara
+    </footer>
+</div>
+
+<script>
+    // Konstanta
+    const NOMOR_DANA = "085954841916";
+    const NOMOR_ADMIN = "085954841942";
+    const QRIS_FILE = "refz123.jpg";
+
+    function showNotif() {
+        const area = document.getElementById("alertArea");
+        if (!area) return;
+        area.innerHTML = `
+            <div class="notif-royal">
+                <span style="font-size: 2rem;">👑✨</span>
+                <h3 style="color: #d4af37; margin: 8px 0;">BERHASIL!</h3>
+                <p><strong>WAJIB KIRIM BUKTI TF KE ADMIN REFZ</strong></p>
+                <button id="waNotifBtn" class="btn-wa-royal">💬 HUBUNGI ADMIN VIA WA</button>
+            </div>
+        `;
+        const waBtn = document.getElementById("waNotifBtn");
+        if (waBtn) {
+            waBtn.addEventListener("click", () => {
+                window.open(`https://wa.me/${NOMOR_ADMIN}?text=Halo%20Admin%20Refz,%20saya%20sudah%20transfer.%20Berikut%20bukti%20pembayaran.`, "_blank");
+            });
+        }
+        area.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Download QRIS
+    const downloadBtn = document.getElementById("downloadBtn");
+    if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+            const link = document.createElement("a");
+            link.href = QRIS_FILE;
+            link.download = "qris_refpayment.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showNotif();
+        });
+    }
+
+    // DANA TERSEMBUNYI
+    let isRevealed = false;
+    const danaBox = document.getElementById("danaHiddenBox");
+    if (danaBox) {
+        danaBox.addEventListener("click", () => {
+            if (!isRevealed) {
+                isRevealed = true;
+                const placeholder = document.getElementById("danaPlaceholder");
+                const revealArea = document.getElementById("danaRevealArea");
+                if (placeholder) placeholder.classList.add("hidden");
+                if (revealArea) revealArea.classList.remove("hidden");
+            }
+        });
+    }
+
+    const copyBtn = document.getElementById("copyDanaBtn");
+    if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(NOMOR_DANA);
+            showNotif();
+        });
+    }
+
+    const chatBtn = document.getElementById("chatAdminBtn");
+    if (chatBtn) {
+        chatBtn.addEventListener("click", () => {
+            window.open(`https://wa.me/${NOMOR_ADMIN}?text=Halo%20Admin%20Refz,%20saya%20mau%20bertanya%20soal%20pembayaran.`, "_blank");
+        });
+    }
+
+    // TAB NAVIGASI
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabContents.forEach(content => content.classList.remove('active'));
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) activeTab.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
